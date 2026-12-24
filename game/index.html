@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nusara — Ember Archipelago</title>
+<meta name="description" content="A lantern-courier open world: relight five festival braziers across a volcanic spice archipelago, on foot and by outrigger sailboat.">
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<canvas id="gl"></canvas>
+<canvas id="hud"></canvas>
+
+<section id="dashboard" class="overlay">
+  <div class="dash-card">
+    <header class="dash-head">
+      <div class="dash-kicker">🏮 A LANTERN-COURIER OPEN WORLD</div>
+      <h1>Nusara</h1>
+      <div class="dash-sub">— Ember Archipelago —</div>
+      <p class="dash-lede">Five festival braziers have gone dark across a volcanic spice
+        archipelago. Cross it on foot and by outrigger sailboat, follow the golden
+        route, and bring the crater flame home before the drums.</p>
+    </header>
+
+    <div class="dash-grid">
+      <fieldset>
+        <legend>Mode</legend>
+        <div id="mode-options" class="option-list"></div>
+      </fieldset>
+      <fieldset>
+        <legend>Courier</legend>
+        <div id="courier-options" class="option-list"></div>
+      </fieldset>
+      <fieldset>
+        <legend>Start region</legend>
+        <div id="region-options" class="option-list"></div>
+      </fieldset>
+      <fieldset>
+        <legend>Difficulty</legend>
+        <div id="difficulty-options" class="option-list"></div>
+      </fieldset>
+    </div>
+
+    <div class="dash-row">
+      <label>Time of day
+        <select id="time-select"></select>
+      </label>
+      <label>Quality
+        <select id="quality-select">
+          <option value="high">High — lush jungle</option>
+          <option value="low">Low — faster</option>
+        </select>
+      </label>
+      <label class="check"><input type="checkbox" id="music-check" checked> Music</label>
+      <label class="check"><input type="checkbox" id="sound-check" checked> Sound</label>
+      <label class="check"><input type="checkbox" id="route-check" checked> Golden route</label>
+      <label class="check"><input type="checkbox" id="invert-check"> Invert camera Y</label>
+    </div>
+
+    <button id="start-button" type="button">🏮 Begin the route</button>
+    <p class="dash-controls">
+      <b>WASD</b> move · <b>drag mouse</b> look · <b>wheel</b> zoom · <b>Shift</b> sprint ·
+      <b>Space</b> jump · <b>E</b> talk / light / board boat · <b>M</b> map · <b>J</b> journal · <b>Esc</b> pause
+    </p>
+  </div>
+</section>
+
+<section id="pause" class="overlay hidden">
+  <div class="small-card">
+    <h2>Paused</h2>
+    <p id="pause-summary">The lantern waits.</p>
+    <button id="resume-button" type="button">Resume</button>
+    <button id="restart-button" type="button" class="ghost">Back to dashboard</button>
+    <div class="dash-row centre">
+      <label class="check"><input type="checkbox" id="pause-music" checked> Music</label>
+      <label class="check"><input type="checkbox" id="pause-sound" checked> Sound</label>
+      <label class="check"><input type="checkbox" id="pause-route" checked> Golden route</label>
+    </div>
+  </div>
+</section>
+
+<section id="finish" class="overlay hidden">
+  <div class="small-card">
+    <div class="dash-kicker">🔥 THE CRATER ANSWERS</div>
+    <h2>Festival Lit</h2>
+    <p id="finish-summary"></p>
+    <button id="finish-roam" type="button">Keep exploring</button>
+    <button id="finish-restart" type="button" class="ghost">New route</button>
+  </div>
+</section>
+
+<div id="fallback" class="overlay hidden">
+  <div class="small-card">
+    <h2>Nusara needs WebGL</h2>
+    <p>This open world is drawn with WebGL. Please open it in a desktop browser
+      with hardware acceleration enabled.</p>
+  </div>
+</div>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
